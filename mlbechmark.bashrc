@@ -222,6 +222,15 @@ function github_star {
         done < "/tmp/_url.txt"
 }
 
+mdview() {
+  sed -E \
+    -e 's/^# (.*)/\x1b[1;34m\1\x1b[0m/' \
+    -e 's/^## (.*)/\x1b[1;36m\1\x1b[0m/' \
+    -e 's/^### (.*)/\x1b[1;32m\1\x1b[0m/' \
+    -e 's/\*\*([^*]+)\*\*/\x1b[1m\1\x1b[0m/g' \
+    -e 's/`([^`]+)`/\x1b[33m\1\x1b[0m/g' "$1" | less -R
+}
+
 export GOCACHE=/opt/go-cache
 export GOPATH=/opt/go-path
 
