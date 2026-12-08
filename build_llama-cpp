@@ -1,0 +1,27 @@
+cd /box/llama.cpp
+
+git pull
+git submodule update --recursive
+
+rm -rf build
+
+cmake -S . -B build \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CUDA_ARCHITECTURES=native \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DGGML_CUDA=ON   \
+    -DGGML_CUDA_FA_QUANTS=all \
+    -DGGML_OPENMP=ON \
+    -DGGML_NATIVE=ON \
+    -DLLAMA_BUILD_TESTS=OFF \
+    -DLLAMA_BUILD_EXAMPLES=OFF
+
+cmake --build build --config Release -j --clean-first
+
+cp build/bin/llama-server /usr/local/bin/
+
+# --------
+
+# https://medium.com/@binitabharati/llama-cpp-on-linux-installing-and-enabling-nvidia-gpu-acceleration-on-ubuntu-24-04-acf1633ae209
+# bytes_per_token = 56 KB per token
+
